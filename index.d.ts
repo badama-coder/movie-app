@@ -8,6 +8,9 @@ type Hall = {
 
 type Movie = {
     backdrop_path: string;
+    genre_ids: number[];
+    hall: string;
+    time: string;
     id: number;
     original_language: string;
     original_title: string;
