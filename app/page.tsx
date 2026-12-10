@@ -1,11 +1,16 @@
-import { getNowPlaying, requestMovieData } from "@/libs/tmdb";
+import { getNowPlaying} from "@/libs/tmdb";
+import {FeaturedScreening} from "@/components/FeaturedScreening";
+import {DisplayMovies} from "@/components/DisplayMovies";
 
 const HomePage = async () => {
   const movies = await getNowPlaying();
-  console.log(movies)
+ 
 
   return (
-    <div>HomePage</div>
+    <div>
+      <FeaturedScreening />
+      <DisplayMovies />
+    </div>
   )
 }
 
