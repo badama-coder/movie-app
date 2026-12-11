@@ -1,3 +1,14 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg-page: #ffffff;
+  --text-main: #111827;
+}
+
+.dark,
+[data-theme="dark"] {
+  --bg-page: #0b0f17;
+  --text-main: #f9fafb;
+}

@@ -21,3 +21,4 @@ export const getNowPlaying = cache(async () =>{
     const movies = await requestMovieData<{results: Movie[]}>("now_playing");
     return movies.results.map((movie, index) => ({...movie, ...getSlot(index)}));
 })
+

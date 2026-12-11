@@ -11,11 +11,12 @@ type MovieCardProps = {
 };
 
 export const MovieCard = ({ id, title, hall, time, posterPath, voteAverage, genreIds }: MovieCardProps) => {
+  
   return (
     <Link href={`/movie/${id}`}>
       <div>
         <div>
-          <img src={posterPath} alt={title} />
+          <img src={`https://image.tmdb.org/t/p/w500${posterPath}`} alt="" />
           <p>Hall {hall}</p>
           <p>{voteAverage}</p>
         </div>
