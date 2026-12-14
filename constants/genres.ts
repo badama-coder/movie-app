@@ -20,3 +20,8 @@ export const GENRES: Record<number, string> = {
   10770: "TV Movie",
 };
  
+export function getGenreNames(genreIds: number[] = []): string[] {
+  return genreIds
+    .map((id) => GENRES[id])
+    .filter((name): name is string => Boolean(name));
+}

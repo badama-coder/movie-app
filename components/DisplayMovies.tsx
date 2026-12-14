@@ -12,7 +12,7 @@ export const DisplayMovies = async () => {
     <div>
       <SearchPart />
       <FilterbyHalls />
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 px-5 md:px-10">
       {movies.map((movie) => (
         <MovieCard 
         key={movie.id} 
