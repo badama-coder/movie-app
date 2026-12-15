@@ -34,6 +34,7 @@ const MovieSeatPage = async ({ params }: PageProps<"/movie/[id]">) => {
       />
       <SeatSection
         hall={foundMovie.hall}
+        time={foundMovie.time}
       />
     </div>;
 };
