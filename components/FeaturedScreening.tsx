@@ -20,7 +20,7 @@ export const FeaturedScreening = ({image, title, rate, genre, description}:Featu
           <div className="text-5xl md:text-7xl tracking-tighter font-black w-80 md:w-120">{title}</div>
           <div className="flex gap-3 text-sm items-center">
             <Star className="size-4 fill-white"/>
-            <span className="font-semibold">{rate}</span>
+            <span className="font-semibold">{Math.floor(rate*10)/10}</span>
             <span className="text-[#52525C]">|</span>
             <span className="text-[#D4D4D8]">{genre.join(" • ")}</span>
           </div>

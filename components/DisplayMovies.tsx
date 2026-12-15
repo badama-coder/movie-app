@@ -9,10 +9,10 @@ export const DisplayMovies = async () => {
   const movies = await getNowPlaying();
   
   return (
-    <div>
+    <div className="px-5 md:px-10 w-full ">
       <SearchPart />
-      <FilterbyHalls />
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 px-5 md:px-10">
+      <FilterbyHalls/>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 py-6">
       {movies.map((movie) => (
         <MovieCard 
         key={movie.id} 

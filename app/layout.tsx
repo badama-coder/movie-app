@@ -14,17 +14,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{
-          __html: `
-          try {
-            const saved = localStorage.getItem("theme");
-            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-            const dark = saved ? saved === "dark" : prefersDark;
-            document.documentElement.classList.toggle("dark", dark);
-          } catch (_) {}`,
-        }}/>
-      </head>
       <body className="min-h-full flex flex-col items-center bg-(--bg-page) text-(--text-main) transition-colors">
         <header className=" w-full h-16 border-b border-[#D6D3D1] dark:border-[#525252] flex justify-center">
           <div className="flex justify-between items-center w-full h-full max-w-7xl px-10">

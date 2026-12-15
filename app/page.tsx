@@ -1,7 +1,7 @@
 import { getNowPlaying} from "@/libs/tmdb";
 import {FeaturedScreening} from "@/components/FeaturedScreening";
 import {DisplayMovies} from "@/components/DisplayMovies";
-import { GENRES, getGenreNames } from "@/constants/genres";
+import { getGenreNames } from "@/constants/genres";
 
 const HomePage = async () => {
   const movies = await getNowPlaying();
