@@ -16,27 +16,25 @@ const MovieSeatPage = async ({ params }: PageProps<"/movie/[id]">) => {
     notFound();
   }
 
-    const genre = getGenreNames(foundMovie.genre_ids)
+  const genre = getGenreNames(foundMovie.genre_ids);
 
-  return <div className="w-full flex flex-col items-center">
+  return (
+    <div className="w-full flex flex-col items-center">
       <MovieDetail
-          key={foundMovie.id} 
-          id={foundMovie.id}
-          title={foundMovie.title} 
-          hall={foundMovie.hall}  
-          voteAverage={foundMovie.vote_average}
-          time={foundMovie.time}
-          posterPath={foundMovie.poster_path}
-          backDrop={foundMovie.backdrop_path}
-          genre={genre}
-          description={foundMovie.overview}
-          
-      />
-      <SeatSection
+        key={foundMovie.id}
+        id={foundMovie.id}
+        title={foundMovie.title}
         hall={foundMovie.hall}
+        voteAverage={foundMovie.vote_average}
         time={foundMovie.time}
+        posterPath={foundMovie.poster_path}
+        backDrop={foundMovie.backdrop_path}
+        genre={genre}
+        description={foundMovie.overview}
       />
-    </div>;
+      <SeatSection hall={foundMovie.hall} time={foundMovie.time} movie={foundMovie} />
+    </div>
+  );
 };
 
 export default MovieSeatPage;

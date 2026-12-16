@@ -9,7 +9,7 @@ export const FilterbyHalls = () => {
       <div className="flex gap-2">
         <button className='py-1.5 px-3 border border-[#D6D3D1] rounded-full hover:bg-[#D6D3D1]'>All halls</button>
         {hallIds.map((hall)=>(
-          <button className='py-1.5 px-3 border border-[#D6D3D1] rounded-full hover:bg-[#D6D3D1]'>Hall {hall}</button>
+          <button key={hall} className='py-1.5 px-3 border border-[#D6D3D1] rounded-full hover:bg-[#D6D3D1]'>Hall {hall}</button>
         ))}
       </div>
     </div>
