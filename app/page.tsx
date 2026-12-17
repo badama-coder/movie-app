@@ -8,7 +8,8 @@ const HomePage = async () => {
   const featuredMovie = movies[0];
   const genre = getGenreNames(featuredMovie.genre_ids);
 
-  console.log(requestMovieDetail())
+  const movi = await requestMovieDetail(11);
+  console.log(movi)
 
   return (
     <div className="max-w-7xl w-full mt-22.25">
