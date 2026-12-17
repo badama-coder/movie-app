@@ -17,7 +17,7 @@ export const FeaturedScreening = ({image, title, rate, genre, description}:Featu
         <div className="absolute bottom-0 left-0 w-full h-full bg-linear-to-t from-neutral-950 via-transparent to-neutral-950/45" />
         <div className="absolute top-0 left-0 text-white flex flex-col gap-5 p-8 md:p-16 w-2xl pr-29">
           <div className="text-xs font-semibold tracking-widest flex items-center gap-2"> <div className="border-t-2 w-8 h-0.5 border-[#9F0712]"/> <span>FEATURED SCREENING</span> </div>
-          <div className="text-5xl md:text-7xl tracking-tighter font-black w-80 md:w-120">{title}</div>
+          <div className="text-5xl md:text-7xl tracking-tighter font-black w-86 md:w-130">{title}</div>
           <div className="flex gap-3 text-sm items-center">
             <Star className="size-4 fill-white"/>
             <span className="font-semibold">{Math.floor(rate*10)/10}</span>

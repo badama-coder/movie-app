@@ -1,5 +1,5 @@
 import { MovieDetail } from "@/components/MoviePage/MovieDetail";
-import { getNowPlaying } from "@/libs/tmdb";
+import { getNowPlaying } from "@/lib/tmdb";
 import { notFound } from "next/navigation";
 import { getGenreNames } from "@/constants/genres";
 import { SeatSection } from "@/components/MoviePage/SeatSection";
@@ -19,7 +19,7 @@ const MovieSeatPage = async ({ params }: PageProps<"/movie/[id]">) => {
   const genre = getGenreNames(foundMovie.genre_ids);
 
   return (
-    <div className="w-full flex flex-col items-center">
+    <div className="w-full flex flex-col items-center mt-22.25">
       <MovieDetail
         key={foundMovie.id}
         id={foundMovie.id}

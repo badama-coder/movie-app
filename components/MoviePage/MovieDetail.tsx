@@ -26,7 +26,7 @@ export const MovieDetail = ({id, title, hall, time, posterPath, backDrop, voteAv
                 <img src={`https://image.tmdb.org/t/p/w500${posterPath}`} alt="" className="h-70 w-44 object-cover rounded-2xl hidden md:block"/>
                 <div className=" flex flex-col gap-5 w-2xl">
                     <div className="bg-[#00000099] border border-[#FFFFFF33] rounded-full text-white text-xs font-semibold tracking-widest px-2 py-1 w-fit"> HALL {hall}</div>
-                    <div className="text-4xl md:text-6xl tracking-tighter font-black w-80 md:w-100">{title}</div>
+                    <div className="text-4xl md:text-6xl tracking-tighter font-black w-80 md:w-110">{title}</div>
                     <div className="flex gap-3 text-sm items-center">
                         <Star className="size-4 fill-white"/>
                         <span className="font-semibold">{Math.floor(voteAverage*10)/10}</span>

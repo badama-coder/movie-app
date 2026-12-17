@@ -27,7 +27,7 @@ export const MovieCard = ({ id, title, hall, time, posterPath, voteAverage, genr
         </div>
         <div className="px-3 h-38 flex justify-between flex-col">
           <div className="flex flex-col gap-1 py-3">
-            <h3 className="text-[16px] font-semibold">{title}</h3>
+            <h3 className="text-[16px] font-semibold line-clamp-2">{title}</h3>
             <p className="text-[#737373] text-xs">{genre.join(" • ")}</p>
           </div>
           <div className="flex gap-2 items-center text-[#737373] text-xs py-3.5 border-t border-dashed border-[#ddd6d6]">

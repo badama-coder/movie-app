@@ -4,7 +4,7 @@ import { PickSeat } from "./PickSeat";
 import { StepTitle } from "./StepTitle";
 import { SelectionShow } from "./SelectionShow";
 import { useEffect, useState } from "react";
-import { buildMomentDays, type MomentDay } from "@/libs/moment";
+import { buildMomentDays, type MomentDay } from "@/lib/moment";
 
 type SeatSectionProps = {
   hall: string;
@@ -51,22 +51,21 @@ export const SeatSection = ({ hall, time, movie }: SeatSectionProps) => {
           );
         })}
       </div>
-      
-        <button
-          key={time}
-          type="button"
-          onClick={() => setSelectedTime(time)}
-          className={`rounded-xl border px-4 py-2 text-sm font-medium mb-7 transition ${isActive ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200 bg-white text-neutral-900"}`}
-        >
-          {time}
-        </button>
-      
+
+      <button
+        key={time}
+        type="button"
+        onClick={() => setSelectedTime(time)}
+        className={`rounded-xl border px-4 py-2 text-sm font-medium mb-7 transition ${isActive ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200 bg-white text-neutral-900"}`}
+      >
+        {time}
+      </button>
 
       <div className="flex gap-8">
         <div className="flex-1 ">
-            <StepTitle step="02" title="Find your favorite seat" detail={hall} />
-          
-            <PickSeat movie={movie} />
+          <StepTitle step="02" title="Find your favorite seat" detail={hall} />
+
+          <PickSeat movie={movie} />
         </div>
         <SelectionShow />
       </div>
