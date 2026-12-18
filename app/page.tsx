@@ -8,12 +8,18 @@ const HomePage = async () => {
   const featuredMovie = movies[0];
   const genre = getGenreNames(featuredMovie.genre_ids);
 
-  const movi = await requestMovieDetail(11);
-  console.log(movi)
+  
 
   return (
     <div className="max-w-7xl w-full mt-22.25">
-      <FeaturedScreening image={featuredMovie.backdrop_path} title={featuredMovie.title} rate={featuredMovie.vote_average} genre={genre} description={featuredMovie.overview} />
+      <FeaturedScreening 
+      image={featuredMovie.backdrop_path} 
+      title={featuredMovie.title} 
+      rate={featuredMovie.vote_average} 
+      genre={genre} 
+      description={featuredMovie.overview}
+      id = {featuredMovie.id}
+       />
       <DisplayMovies movies={movies} />
     </div>
   );

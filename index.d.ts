@@ -26,4 +26,26 @@ declare global {
     vote_average: number;
     vote_count: number;
   };
+
+type CastMember = {
+  name: string;
+};
+
+type VideoKey = {
+  key: string;
+  site: string;
+  type: string;
 }
+
+  type MovieDetail = {
+    credits: {
+      cast: CastMember[]
+    };
+    runtime: number;
+    video: boolean;
+    videos: {
+      results: VideoKey[]
+  };
+}
+}
+

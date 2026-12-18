@@ -1,5 +1,16 @@
-import { Armchair, ArrowLeft, ArrowRight, Calendar, CalendarDays, Star } from "lucide-react";
+import { Armchair, ArrowLeft, ArrowRight, Calendar, CalendarDays, Clock, Star } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 type MovieDetailType = {
 id: number;
@@ -11,10 +22,14 @@ id: number;
   voteAverage: number;
   genre: string[];
   description: string;
+  casts: string[];
+  runtime: number;
+  videoKey: string;
+  hasVideo: boolean;
 }
 
 
-export const MovieDetail = ({id, title, hall, time, posterPath, backDrop, voteAverage, genre, description}: MovieDetailType) => {
+export const MovieDetail = ({id, title, hall, time, posterPath, backDrop, voteAverage, genre, description, casts, runtime, videoKey, hasVideo}: MovieDetailType) => {
   return (
     <div className="w-full relative h-135 bg-black">
         <img src={`https://image.tmdb.org/t/p/w500${backDrop}`} alt="" className="w-full h-full object-cover  " />
@@ -27,17 +42,41 @@ export const MovieDetail = ({id, title, hall, time, posterPath, backDrop, voteAv
                 <div className=" flex flex-col gap-5 w-2xl">
                     <div className="bg-[#00000099] border border-[#FFFFFF33] rounded-full text-white text-xs font-semibold tracking-widest px-2 py-1 w-fit"> HALL {hall}</div>
                     <div className="text-4xl md:text-6xl tracking-tighter font-black w-80 md:w-110">{title}</div>
-                    <div className="flex gap-3 text-sm items-center">
+                    <div className="flex gap-3 text-sm items-center text-[#D4D4D8]">
                         <Star className="size-4 fill-white"/>
                         <span className="font-semibold">{Math.floor(voteAverage*10)/10}</span>
                         <span className="text-[#52525C]">|</span>
-                        <span className="text-[#D4D4D8]">{genre.join(" • ")}</span>
+                        <Clock className="size-4 "/>
+                        <span>{runtime} min</span>
+                        <span className="text-[#52525C]">|</span>
+                        <span className="">{genre.join(" • ")}</span>
                     </div>
                     <div className="text-[#D4D4D8] text-sm/loose ">{description}</div>
                     <div className="flex gap-3 items-center text-xs ">
-                        <span>Starring</span>
+                        <span className="">Starring</span>
+                        <span className="text-[#9F9FA9]">
+                            {casts.join(" • ")}
+                        </span>
                     </div>
-                    <button className="w-fit flex gap-2 text-sm items-center bg-[#00000099] border border-[#FFFFFF33] rounded-full px-2 py-1"> <Calendar className="size-4"/> Watch trailer</button>
+                    {hasVideo? <Dialog>
+                        <DialogTrigger render={<Button variant="outline" className="bg-[#00000099] border border-[#FFFFFF33] w-32"> <Calendar className="size-4"/> Watch trailer</Button>} />
+                        
+                        <DialogContent className="w-5xl max-w-5xl p-4 sm:p-6 ">
+                            <DialogHeader className="font-bold text-lg">{title} • Official trailer</DialogHeader>
+                            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
+
+                                <iframe
+                                    className=" w-full h-full rounded-lg"
+                                    src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoKey)}`}
+                                    title={`${title} trailer`}
+                                    allow="autoplay; encrypted-media; picture-in-picture"
+                                    allowFullScreen
+                                    />
+                                
+                            </div>
+                        </DialogContent>
+                    </Dialog> : "" }
+                    
                 </div>
             </div>
         </div>

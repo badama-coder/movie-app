@@ -1,14 +1,15 @@
 import { HALLS } from "@/constants/halls";
 import { Span } from "next/dist/trace";
+import { EmptySeat } from "./EmptySeat";
 
 type PickseatType = {
   movie: Movie;
+  isActive: boolean;
 };
 
-export const PickSeat = ({ movie }: PickseatType) => {
+export const PickSeat = ({ movie, isActive }: PickseatType) => {
   const hall = HALLS[movie.hall] as Hall;
-
-  return (
+  if (isActive) {return (
     <div>
       <div className="w-full py-10 flex justify-center border border-neutral-200 rounded-2xl">
         <div className="space-y-2 flex flex-col items-center">
@@ -33,7 +34,7 @@ export const PickSeat = ({ movie }: PickseatType) => {
                       
                       return (
                         <div className="flex" key={`column-${colIndex}`}>
-                          <button type="button" className={`size-8 rounded-t-[10px] rounded-b-sm bg-[#71717B33] ${isRemoved ? "hidden" : "block"} ${isAisle? "mr-5" : ""} ${isVIP? "bg-[#FE9A0033] border border-b-3 border-amber-600" : "border-b-3 border-zinc-500"}`}>
+                          <button type="button"  className={`size-8 rounded-t-[10px] rounded-b-sm bg-[#71717B33] cursor-pointer hover:bg-[#1b1b1e33] ${isRemoved ? "hidden" : "block"} ${isAisle? "mr-5" : ""} ${isVIP? "bg-[#FE9A0033] border border-b-3 border-amber-600" : "border-b-3 border-zinc-500"}`}>
                             
                             {colIndex + 1}
                           </button>
@@ -73,5 +74,10 @@ export const PickSeat = ({ movie }: PickseatType) => {
           <div className="text-[#737373] text-xs">{hall.rows * hall.columns - hall.removed.length} seats · Standard ₮ 20,000 · Select up to 8 · Use arrow keys to move between seats</div>
       </div>
     </div>
-  );
+  )} else {
+    return <div>
+      <EmptySeat/>
+    </div>
+  }
+
 };

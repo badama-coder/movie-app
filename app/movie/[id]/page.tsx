@@ -1,5 +1,5 @@
 import { MovieDetail } from "@/components/MoviePage/MovieDetail";
-import { getNowPlaying } from "@/lib/tmdb";
+import { getNowPlaying, requestMovieDetail } from "@/lib/tmdb";
 import { notFound } from "next/navigation";
 import { getGenreNames } from "@/constants/genres";
 import { SeatSection } from "@/components/MoviePage/SeatSection";
@@ -15,8 +15,12 @@ const MovieSeatPage = async ({ params }: PageProps<"/movie/[id]">) => {
   if (!foundMovie) {
     notFound();
   }
+  const movie = await requestMovieDetail<MovieDetail>(foundMovie.id);
+  const casts = movie.credits.cast.slice(0, 5).map((cast) => cast.name);
 
   const genre = getGenreNames(foundMovie.genre_ids);
+  console.log({ movie });
+  const video = movie.videos.results.find((item) => item.site === "YouTube" && item.type === "Trailer");
 
   return (
     <div className="w-full flex flex-col items-center mt-22.25">
@@ -31,6 +35,10 @@ const MovieSeatPage = async ({ params }: PageProps<"/movie/[id]">) => {
         backDrop={foundMovie.backdrop_path}
         genre={genre}
         description={foundMovie.overview}
+        casts={casts}
+        runtime={movie.runtime}
+        hasVideo={Boolean(video)}
+        videoKey={video ? video.key : ""}
       />
       <SeatSection hall={foundMovie.hall} time={foundMovie.time} movie={foundMovie} />
     </div>

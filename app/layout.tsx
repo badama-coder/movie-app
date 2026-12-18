@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable, "scroll-smooth")}>
       <body className="min-h-full flex flex-col items-center bg-(--bg-page) text-(--text-main) transition-colors relative">
         <header className=" w-full h-16 border-b border-[#D6D3D1] dark:border-[#525252] flex justify-center fixed top-0 right-0 left-0 z-10 bg-[#FFFFFFCC]">
           <div className="flex justify-between items-center w-full h-full max-w-7xl px-10">
@@ -36,9 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         {children}
-        <footer className="mt-10 text-xs text-[#737373] w-full h-20.25 flex items-center border-t pl-6">
-          © 2026  Box Office. Made for the big screen.
-        </footer>
+        <footer className="mt-10 text-xs text-[#737373] w-full h-20.25 flex items-center border-t pl-6">© 2026 Box Office. Made for the big screen.</footer>
       </body>
     </html>
   );

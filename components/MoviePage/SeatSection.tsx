@@ -65,9 +65,9 @@ export const SeatSection = ({ hall, time, movie }: SeatSectionProps) => {
         <div className="flex-1 ">
           <StepTitle step="02" title="Find your favorite seat" detail={hall} />
 
-          <PickSeat movie={movie} />
+          <PickSeat movie={movie} isActive={isActive} />
         </div>
-        <SelectionShow />
+        <SelectionShow selectedDate={selectedDate} selectedTime={selectedTime} hall={hall}/>
       </div>
     </div>
   );
