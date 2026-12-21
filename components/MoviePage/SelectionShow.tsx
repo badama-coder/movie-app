@@ -6,9 +6,10 @@ type SelectionShowType = {
   selectedDate: string;
   selectedTime: string | null;
   hall: string;
+  selectedSeat: string[];
 }
 
-export const SelectionShow = ({selectedDate, selectedTime, hall}:SelectionShowType) => {
+export const SelectionShow = ({selectedDate, selectedTime, hall, selectedSeat}:SelectionShowType) => {
   if (!selectedDate) return <span>Select a date</span>;
 
   const formatDate = format(parseISO(selectedDate), "EEE, MMM d, yyyy");
@@ -19,9 +20,24 @@ export const SelectionShow = ({selectedDate, selectedTime, hall}:SelectionShowTy
         <span>Your selection</span>
       </div>
       <div className='text-[#737373] text-sm'>{formatDate} · {!selectedTime ? "Choose a showtime": selectedTime} · Hall {hall} </div>
-      <div className='text-[#737373] text-sm'>Your perfect seats are waiting.</div>
+      {selectedSeat.length === 0 ? <div className='text-[#737373] text-sm'>Your perfect seats are waiting.</div> : <div className="flex flex-wrap gap-2.5">
+      {selectedSeat.map((seat) => (
+        <button
+          key={seat}
+          type="button"
+          
+          className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-base font-medium text-neutral-900 transition hover:border-neutral-400 hover:bg-neutral-50"
+        >
+          <span>{seat}</span>
+          <span aria-hidden="true" className="text-neutral-500">
+            ·
+          </span>
+          <span>₮ 20,000</span>
+        </button>
+      ))}
+    </div> }
       <div className='flex justify-between items-center border-t border-neutral-200 pt-4'>
-        <div className='text-[#737373] text-sm'>0 seats</div>
+        <div className='text-[#737373] text-sm'>{selectedSeat.length} seats</div>
         <div className='text-2xl font-bold'>₮ 0</div>
       </div>
       <button className='flex gap-2 text-sm bg-black text-white rounded-xl py-4 justify-center'>Continue <ArrowRight className='size-5'/></button>

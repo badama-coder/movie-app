@@ -5,10 +5,13 @@ import { EmptySeat } from "./EmptySeat";
 type PickseatType = {
   movie: Movie;
   isActive: boolean;
+  onToggle: (seatId: string)=>void;
+  
 };
 
-export const PickSeat = ({ movie, isActive }: PickseatType) => {
+export const PickSeat = ({ movie, isActive, onToggle, selectedSeat }: PickseatType) => {
   const hall = HALLS[movie.hall] as Hall;
+  
   if (isActive) {return (
     <div>
       <div className="w-full py-10 flex justify-center border border-neutral-200 rounded-2xl">
@@ -31,10 +34,11 @@ export const PickSeat = ({ movie, isActive }: PickseatType) => {
                       const seatId = rowLabel + (colIndex + 1);
                       const isRemoved = hall.removed.includes(seatId);
                       const isAisle = hall.aislesAfter.includes(colIndex+1);
-                      
+                      const handleToggle = ()=> {
+                           onToggle(seatId);}
                       return (
                         <div className="flex" key={`column-${colIndex}`}>
-                          <button type="button"  className={`size-8 rounded-t-[10px] rounded-b-sm bg-[#71717B33] cursor-pointer hover:bg-[#1b1b1e33] ${isRemoved ? "hidden" : "block"} ${isAisle? "mr-5" : ""} ${isVIP? "bg-[#FE9A0033] border border-b-3 border-amber-600" : "border-b-3 border-zinc-500"}`}>
+                          <button type="button" onClick={handleToggle} className={`size-8 rounded-t-[10px] rounded-b-sm bg-[#71717B33] cursor-pointer hover:bg-[#1b1b1e33] ${isRemoved ? "hidden" : "block"} ${isAisle? "mr-5" : ""} ${isVIP? "bg-[#FE9A0033] border border-b-3 border-amber-600" : "border-b-3 border-zinc-500"}`}>
                             
                             {colIndex + 1}
                           </button>

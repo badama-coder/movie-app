@@ -5,6 +5,7 @@ import { StepTitle } from "./StepTitle";
 import { SelectionShow } from "./SelectionShow";
 import { useEffect, useState } from "react";
 import { buildMomentDays, type MomentDay } from "@/lib/moment";
+import { usePicker } from "@/app/movie/[id]/_hooks/usePicker";
 
 type SeatSectionProps = {
   hall: string;
@@ -29,6 +30,9 @@ export const SeatSection = ({ hall, time, movie }: SeatSectionProps) => {
   };
 
   const isActive = time === selectedTime;
+
+  const {handleToggle, selectedSeat} = usePicker();
+
 
   return (
     <div className="w-full px-8 py-12 max-w-7xl">
@@ -65,9 +69,9 @@ export const SeatSection = ({ hall, time, movie }: SeatSectionProps) => {
         <div className="flex-1 ">
           <StepTitle step="02" title="Find your favorite seat" detail={hall} />
 
-          <PickSeat movie={movie} isActive={isActive} />
+          <PickSeat movie={movie} isActive={isActive} onToggle={handleToggle}  />
         </div>
-        <SelectionShow selectedDate={selectedDate} selectedTime={selectedTime} hall={hall}/>
+        <SelectionShow selectedDate={selectedDate} selectedTime={selectedTime} hall={hall} selectedSeat={selectedSeat}/>
       </div>
     </div>
   );
