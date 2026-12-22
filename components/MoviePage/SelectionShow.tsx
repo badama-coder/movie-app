@@ -14,7 +14,7 @@ export const SelectionShow = ({selectedDate, selectedTime, hall, selectedSeat}:S
 
   const formatDate = format(parseISO(selectedDate), "EEE, MMM d, yyyy");
   return (
-    <div className='hidden h-84 w-75 border border-neutral-200 rounded-2xl p-6 lg:flex lg:flex-col lg:gap-5'>
+    <div className='hidden w-75 h-fit border border-neutral-200 rounded-2xl p-6 lg:flex lg:flex-col lg:gap-5'>
       <div className='flex gap-2 text-sm font-semibold items-center'>
         <Armchair className='size-4 text-[#FB2C36]'/>
         <span>Your selection</span>
@@ -26,7 +26,7 @@ export const SelectionShow = ({selectedDate, selectedTime, hall, selectedSeat}:S
           key={seat}
           type="button"
           
-          className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-base font-medium text-neutral-900 transition hover:border-neutral-400 hover:bg-neutral-50"
+          className="inline-flex items-center gap-2 rounded-full border border-[#82181A] bg-white px-3 py-2.5 font-medium text-neutral-900 transition hover:border-neutral-400 hover:bg-neutral-50 text-xs "
         >
           <span>{seat}</span>
           <span aria-hidden="true" className="text-neutral-500">
@@ -38,7 +38,7 @@ export const SelectionShow = ({selectedDate, selectedTime, hall, selectedSeat}:S
     </div> }
       <div className='flex justify-between items-center border-t border-neutral-200 pt-4'>
         <div className='text-[#737373] text-sm'>{selectedSeat.length} seats</div>
-        <div className='text-2xl font-bold'>₮ 0</div>
+        <div className='text-2xl font-bold'>₮ {selectedSeat.length * 20000}</div>
       </div>
       <button className='flex gap-2 text-sm bg-black text-white rounded-xl py-4 justify-center'>Continue <ArrowRight className='size-5'/></button>
       <div className='text-[#737373] text-[10px]'>Seats are reserved when you confirm your booking.</div>
