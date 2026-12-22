@@ -8,7 +8,7 @@ export const requestMovieData = async <T>(path: string): Promise<T> => {
     const result = await response.json();
     return result;
   } catch (error) {
-    console.log(error);
+    throw new Error(`Failed to fetch movie data from TMDB API: ${error}`);
   }
 };
 
@@ -29,7 +29,6 @@ export const requestMovieDetail = async <T>(path: number): Promise<T> => {
     const result = await response.json();
     return result;
   } catch (error) {
-    console.log(error);
+    throw new Error(`Failed to fetch movie data from TMDB API: ${error}`);
   }
 };
-
