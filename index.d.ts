@@ -3,6 +3,16 @@ import { HallId } from "./constants/halls";
 declare global {
   type SeatFile = { bookedSeats: string[]; ticketIds?: string[] };
 
+  type BookingMovieProps = {
+    movieId: number;
+    title: string;
+    poster: string | null;
+    hall: HallId;
+    dailyTime: string;
+  };
+
+  type CheckoutFieldsData = z.infer<typeof checkoutSchema>;
+
   type Hall = {
     rows: number;
     columns: number;

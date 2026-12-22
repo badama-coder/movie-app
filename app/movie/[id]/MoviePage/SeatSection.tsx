@@ -13,7 +13,11 @@ type SeatSectionProps = {
   movie: Movie;
 };
 
-export const SeatSection = ({ hall, time, movie }: SeatSectionProps) => {
+export const SeatSection = (props: SeatSectionProps) => {
+  const booking = usePicker(props);
+  
+  const { hall, time, movie } = props;
+  
   const [days, setDays] = useState<MomentDay[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>("");
   const [selectedTime, setSelectedTime] = useState<string | null>(null);

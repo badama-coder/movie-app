@@ -2,10 +2,27 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+export type BookingSelection = BookingMovieProps & {
+    isCheckoutOpen: boolean;
+    setIsCheckoutOpen: (isOpen: boolean) => void;
+    availability: {
+    bookedSeatIds: string[];
+    isLoading: boolean;
+    refresh: () => void;
+  };
+  screeningHasStarted: boolean;
+  canContinue: boolean;
+  selectedSeatIds: string[];
+  selectedSeats: SeatInfo[];
+  total: number;
+  toggleSeat: (seatId: string) => void;
+  clearSeats: () => void;
+}
+
+
+
+export const usePicker = (props: SeatSectionProps) => {
 const MAX_SEATS_PER_BOOKING = 8;
-
-export const usePicker = () => {
-
 
     const [selectedSeat, setSelectedSeat] = useState<string[]>([]);
     const handleToggle = (seatId: string) => {

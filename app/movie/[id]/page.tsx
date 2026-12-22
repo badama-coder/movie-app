@@ -1,8 +1,8 @@
-import { MovieDetail } from "@/components/MoviePage/MovieDetail";
+import { MovieDetail } from "@/app/movie/[id]/MoviePage/MovieDetail";
 import { getNowPlaying, requestMovieDetail } from "@/lib/tmdb";
 import { notFound } from "next/navigation";
 import { getGenreNames } from "@/constants/genres";
-import { SeatSection } from "@/components/MoviePage/SeatSection";
+import { SeatSection } from "@/app/movie/[id]/MoviePage/SeatSection";
 
 export const instant = false;
 

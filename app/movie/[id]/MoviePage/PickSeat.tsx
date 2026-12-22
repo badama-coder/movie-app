@@ -17,7 +17,7 @@ export const PickSeat = ({ movie, isActive, onToggle}: PickseatType) => {
         <div className="space-y-2 flex flex-col items-center">
           <div className="w-md flex flex-col items-center mb-10">
             <div className="h-10 w-full border-t-2 border-[#FF6467] rounded-t-full bg-linear-to-b from-[#82181A1A] to-[#82181A00]"></div>
-            <div className="text-[#737373] tracking-widest text-xs">SCREEN THIS WAY</div>
+            <div className="text-[#201d1d] tracking-widest text-xs">SCREEN THIS WAY</div>
           </div>
 
           <div className="w-full flex flex-col gap-2 ">
