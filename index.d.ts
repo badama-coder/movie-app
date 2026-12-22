@@ -1,6 +1,8 @@
 import { HallId } from "./constants/halls";
 
 declare global {
+  type SeatFile = { bookedSeats: string[]; ticketIds?: string[] };
+
   type Hall = {
     rows: number;
     columns: number;
@@ -47,5 +49,21 @@ type VideoKey = {
       results: VideoKey[]
   };
 }
+
+type Ticket = {
+    name: string;
+    hall: HallId;
+    date: string;
+    time: string;
+    phone: string;
+    total: number;
+    movieId: number;
+    ticketId: string;
+    seats: SeatInfo[];
+    createdAt: string;
+    movieTitle: string;
+    poster: string | null;
+    status: "valid" | "used";
+  };
 }
 

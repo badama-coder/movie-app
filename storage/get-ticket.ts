@@ -1,0 +1,19 @@
+import { readJSON } from "./files";
+
+
+export const seatPath = (movieId: number, date: string, time: string) => `showtimes/${movieId}/${date}/${time}.json`;
+export const ticketPath = (id: string) => `tickets/${id}.json`;
+
+export const readReservedTicket = async (ticketId: string) => {
+  const file = await readJSON<Ticket>(ticketPath(ticketId));
+  if (!file) return null;
+
+  const ticket = file.data;
+  const path = seatPath(ticket.movieId, ticket.date, ticket.time);
+  const seats = await readJSON<SeatFile>(path);
+  if (!seats?.data.ticketIds?.includes(ticketId)) return null;
+
+  return file;
+};
+
+export const getTicket = async (id: string) => (await readReservedTicket(id))?.data ?? null;
