@@ -6,10 +6,9 @@ type PickseatType = {
   movie: Movie;
   isActive: boolean;
   onToggle: (seatId: string)=>void;
-  
 };
 
-export const PickSeat = ({ movie, isActive, onToggle, selectedSeat }: PickseatType) => {
+export const PickSeat = ({ movie, isActive, onToggle}: PickseatType) => {
   const hall = HALLS[movie.hall] as Hall;
   
   if (isActive) {return (
