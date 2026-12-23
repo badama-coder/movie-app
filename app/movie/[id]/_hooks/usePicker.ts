@@ -21,7 +21,7 @@ export type BookingSelection = BookingMovieProps & {
 
 
 
-export const usePicker = (props: SeatSectionProps) => {
+export const usePicker = (props: BookingMovieProps) => {
 const MAX_SEATS_PER_BOOKING = 8;
 
     const [selectedSeat, setSelectedSeat] = useState<string[]>([]);

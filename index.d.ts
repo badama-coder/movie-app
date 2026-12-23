@@ -2,6 +2,7 @@ import { HallId } from "./constants/halls";
 
 declare global {
   type SeatFile = { bookedSeats: string[]; ticketIds?: string[] };
+  type SeatInfo = { id: string; type: "standard" | "vip"; price: number };
 
   type BookingMovieProps = {
     movieId: number;
