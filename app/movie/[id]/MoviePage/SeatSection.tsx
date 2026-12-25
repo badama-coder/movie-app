@@ -7,14 +7,9 @@ import { useEffect, useState } from "react";
 import { buildMomentDays, type MomentDay } from "@/lib/moment";
 import { usePicker } from "@/app/movie/[id]/_hooks/usePicker";
 
-type SeatSectionProps = {
-  hall: string;
-  time: string;
-  movie: Movie;
-};
 
-export const SeatSection = (props: SeatSectionProps) => {
-  const booking = usePicker(props);
+
+export const SeatSection = (props: SeatSectionProps) => {;
   
   const { hall, time, movie } = props;
   
@@ -35,7 +30,9 @@ export const SeatSection = (props: SeatSectionProps) => {
 
   const isActive = time === selectedTime;
 
-  const {handleToggle, selectedSeat} = usePicker();
+
+
+  const {handleToggle, selectedSeats} = usePicker(props);
 
 
   return (
@@ -75,7 +72,7 @@ export const SeatSection = (props: SeatSectionProps) => {
 
           <PickSeat movie={movie} isActive={isActive} onToggle={handleToggle}  />
         </div>
-        <SelectionShow selectedDate={selectedDate} selectedTime={selectedTime} hall={hall} selectedSeat={selectedSeat}/>
+        <SelectionShow selectedDate={selectedDate} selectedTime={selectedTime} hall={hall} selectedSeat={selectedSeats}/>
       </div>
     </div>
   );

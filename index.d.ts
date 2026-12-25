@@ -12,6 +12,12 @@ declare global {
     dailyTime: string;
   };
 
+  type SeatSectionProps = {
+  hall: string;
+  time: string;
+  movie: Movie;
+};
+
   type CheckoutFieldsData = z.infer<typeof checkoutSchema>;
 
   type Hall = {
